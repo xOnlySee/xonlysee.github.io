@@ -1,42 +1,701 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="dark">
 
 <head>
-    <!-- Codificación de caracteres-->
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jesús Escudero Gabarre — Portfolio</title>
 
-    <!-- Título de la pestaña del navegador-->
-    <title>Portfolio Jesús Escudero Gabarre</title>
+    <!-- Tipografía Roboto + Iconos oficiales Material Symbols Outlined -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0"
+        rel="stylesheet" />
 
-    <!-- Enlace al archivo .css-->
-    <link rel="stylesheet" href="styles.css">
-    
-    <!-- Vinculación de Font Awesome-->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        m3: {
+                            surface: 'var(--md-sys-color-surface)',
+                            surfaceContainerLow: 'var(--md-sys-color-surface-container-low)',
+                            surfaceContainer: 'var(--md-sys-color-surface-container)',
+                            surfaceContainerHigh: 'var(--md-sys-color-surface-container-high)',
+                            surfaceContainerHighest: 'var(--md-sys-color-surface-container-highest)',
+                            onSurface: 'var(--md-sys-color-on-surface)',
+                            onSurfaceVariant: 'var(--md-sys-color-on-surface-variant)',
+                            primary: 'var(--md-sys-color-primary)',
+                            onPrimary: 'var(--md-sys-color-on-primary)',
+                            primaryContainer: 'var(--md-sys-color-primary-container)',
+                            onPrimaryContainer: 'var(--md-sys-color-on-primary-container)',
+                            secondaryContainer: 'var(--md-sys-color-secondary-container)',
+                            onSecondaryContainer: 'var(--md-sys-color-on-secondary-container)',
+                            tertiaryContainer: 'var(--md-sys-color-tertiary-container)',
+                            onTertiaryContainer: 'var(--md-sys-color-on-tertiary-container)',
+                            outline: 'var(--md-sys-color-outline)',
+                            outlineVariant: 'var(--md-sys-color-outline-variant)',
+                        }
+                    },
+                    borderRadius: {
+                        'm3-sm': '8px',
+                        'm3-md': '12px',
+                        'm3-lg': '16px',
+                        'm3-xl': '28px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Tokens tonales oficiales Material Design 3 -->
+    <style>
+        :root {
+            --md-sys-color-surface: #f8f9ff;
+            --md-sys-color-surface-container-low: #f2f3fa;
+            --md-sys-color-surface-container: #eceef4;
+            --md-sys-color-surface-container-high: #e6e8ee;
+            --md-sys-color-surface-container-highest: #e1e2e8;
+            --md-sys-color-on-surface: #191c20;
+            --md-sys-color-on-surface-variant: #43474e;
+            --md-sys-color-primary: #2b5ea7;
+            --md-sys-color-on-primary: #ffffff;
+            --md-sys-color-primary-container: #d6e3ff;
+            --md-sys-color-on-primary-container: #001b3e;
+            --md-sys-color-secondary-container: #dae2f9;
+            --md-sys-color-on-secondary-container: #131c2b;
+            --md-sys-color-tertiary-container: #f8d8fe;
+            --md-sys-color-on-tertiary-container: #271430;
+            --md-sys-color-outline: #74777f;
+            --md-sys-color-outline-variant: #c4c6d0;
+        }
+
+        html.dark {
+            --md-sys-color-surface: #111318;
+            --md-sys-color-surface-container-low: #191c20;
+            --md-sys-color-surface-container: #1d2024;
+            --md-sys-color-surface-container-high: #282a2f;
+            --md-sys-color-surface-container-highest: #33353a;
+            --md-sys-color-on-surface: #e1e2e8;
+            --md-sys-color-on-surface-variant: #c4c6d0;
+            --md-sys-color-primary: #aac7ff;
+            --md-sys-color-on-primary: #002f64;
+            --md-sys-color-primary-container: #00458d;
+            --md-sys-color-on-primary-container: #d6e3ff;
+            --md-sys-color-secondary-container: #3e4759;
+            --md-sys-color-on-secondary-container: #dae2f9;
+            --md-sys-color-tertiary-container: #553f5d;
+            --md-sys-color-on-tertiary-container: #f8d8fe;
+            --md-sys-color-outline: #8e9099;
+            --md-sys-color-outline-variant: #43474e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+
+        .nav-item.active .nav-pill {
+            background-color: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+        }
+
+        .nav-item.active .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .nav-item.active .nav-label {
+            color: var(--md-sys-color-on-surface);
+            font-weight: 700;
+        }
+    </style>
 </head>
 
-<body>
-    <div class="container">
-        <div class="left-panel">
-            <img src="archivos/imagenes/Lunar_Lobster_dark.jpg" alt="Mi imagen" class="profile-image">
-            <div class="options">
-                <button onclick="cambiarContenido('jesus')">JESÚS</button>
-                <button onclick="cambiarContenido('sobremi')">SOBRE MÍ</button>
-                <button onclick="cambiarContenido('portfolio')">PORTFOLIO</button>
-                <button onclick="cambiarContenido('educacion')">EDUCACIÓN</button>
-                <button onclick="cambiarContenido('contacto')">CONTACTO</button>
-                <button onclick="cambiarContenido('skills')">SKILLS</button>
-            </div>
-        </div>
-        <div class="right-panel" id="contenido">
-            <h1>PARA SABER SOBRE MÍ, NAVEGA SOBRE LAS DISTINTAS CATEGORÍAS PULSANDO SOBRE LOS BOTONES DEL PANEL IZQUIERDO</h1>
-        </div>
-    </div>
+<body class="bg-m3-surface text-m3-onSurface antialiased transition-colors duration-200 pb-24 md:pb-0">
 
-    <!-- Enlace al archivo .js-->
-    <script src="script.js"></script>
+    <!-- M3 Navigation Rail (Escritorio) -->
+    <aside
+        class="hidden md:flex fixed top-0 left-0 bottom-0 w-24 bg-m3-surfaceContainerLow flex-col items-center justify-between py-6 z-40">
+        <!-- FAB Superior / Avatar -->
+        <a href="#inicio" class="group flex flex-col items-center gap-2" title="Inicio">
+            <img src="archivos/imagenes/foto_perfil.jpeg" alt="Jesús Escudero Gabarre"
+                class="w-12 h-12 rounded-2xl object-cover ring-2 ring-m3-primary/50 group-hover:scale-105 transition-transform">
+        </a>
+
+        <!-- Destinos de navegación M3 con indicador píldora -->
+        <nav class="flex flex-col gap-3 w-full items-center" aria-label="Navegación principal">
+            <a href="#inicio" class="nav-item active flex flex-col items-center gap-1 w-full py-1 group">
+                <span
+                    class="nav-pill w-14 h-8 rounded-full flex items-center justify-center text-m3-onSurfaceVariant group-hover:bg-m3-surfaceContainerHigh transition-colors">
+                    <span class="material-symbols-outlined text-[22px]">person</span>
+                </span>
+                <span class="nav-label text-[11px] font-medium text-m3-onSurfaceVariant tracking-wide">Perfil</span>
+            </a>
+
+            <a href="#experiencia" class="nav-item flex flex-col items-center gap-1 w-full py-1 group">
+                <span
+                    class="nav-pill w-14 h-8 rounded-full flex items-center justify-center text-m3-onSurfaceVariant group-hover:bg-m3-surfaceContainerHigh transition-colors">
+                    <span class="material-symbols-outlined text-[22px]">work</span>
+                </span>
+                <span
+                    class="nav-label text-[11px] font-medium text-m3-onSurfaceVariant tracking-wide">Experiencia</span>
+            </a>
+
+            <a href="#proyectos" class="nav-item flex flex-col items-center gap-1 w-full py-1 group">
+                <span
+                    class="nav-pill w-14 h-8 rounded-full flex items-center justify-center text-m3-onSurfaceVariant group-hover:bg-m3-surfaceContainerHigh transition-colors">
+                    <span class="material-symbols-outlined text-[22px]">folder_special</span>
+                </span>
+                <span class="nav-label text-[11px] font-medium text-m3-onSurfaceVariant tracking-wide">Proyectos</span>
+            </a>
+
+            <a href="#skills" class="nav-item flex flex-col items-center gap-1 w-full py-1 group">
+                <span
+                    class="nav-pill w-14 h-8 rounded-full flex items-center justify-center text-m3-onSurfaceVariant group-hover:bg-m3-surfaceContainerHigh transition-colors">
+                    <span class="material-symbols-outlined text-[22px]">terminal</span>
+                </span>
+                <span class="nav-label text-[11px] font-medium text-m3-onSurfaceVariant tracking-wide">Skills</span>
+            </a>
+
+            <a href="#educacion" class="nav-item flex flex-col items-center gap-1 w-full py-1 group">
+                <span
+                    class="nav-pill w-14 h-8 rounded-full flex items-center justify-center text-m3-onSurfaceVariant group-hover:bg-m3-surfaceContainerHigh transition-colors">
+                    <span class="material-symbols-outlined text-[22px]">school</span>
+                </span>
+                <span class="nav-label text-[11px] font-medium text-m3-onSurfaceVariant tracking-wide">Educación</span>
+            </a>
+        </nav>
+
+        <!-- Botón cambio de tema M3 Icon Button -->
+        <button type="button" id="theme-toggle-desktop"
+            class="w-12 h-12 rounded-full bg-m3-surfaceContainerHigh hover:bg-m3-secondaryContainer text-m3-onSurface flex items-center justify-center transition-colors"
+            aria-label="Cambiar tema" title="Cambiar tema claro/oscuro">
+            <span class="material-symbols-outlined" id="theme-icon-desktop">light_mode</span>
+        </button>
+    </aside>
+
+    <!-- M3 Top App Bar (Móvil) -->
+    <header
+        class="md:hidden sticky top-0 z-40 bg-m3-surface/90 backdrop-blur-md px-4 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <img src="archivos/imagenes/foto_perfil.jpeg" alt="Jesús Escudero"
+                class="w-9 h-9 rounded-full object-cover">
+            <span class="font-medium text-base tracking-tight">Jesús Escudero</span>
+        </div>
+        <button type="button" id="theme-toggle-mobile"
+            class="w-10 h-10 rounded-full hover:bg-m3-surfaceContainerHigh flex items-center justify-center"
+            aria-label="Cambiar tema">
+            <span class="material-symbols-outlined" id="theme-icon-mobile">light_mode</span>
+        </button>
+    </header>
+
+    <!-- M3 Bottom Navigation Bar (Móvil) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 h-20 bg-m3-surfaceContainer flex items-center justify-around px-2 z-40"
+        aria-label="Navegación móvil">
+        <a href="#inicio" class="nav-item active flex flex-col items-center gap-1 flex-1">
+            <span class="nav-pill w-14 h-8 rounded-full flex items-center justify-center text-m3-onSurfaceVariant">
+                <span class="material-symbols-outlined text-[22px]">person</span>
+            </span>
+            <span class="nav-label text-[11px] font-medium text-m3-onSurfaceVariant">Perfil</span>
+        </a>
+        <a href="#experiencia" class="nav-item flex flex-col items-center gap-1 flex-1">
+            <span class="nav-pill w-14 h-8 rounded-full flex items-center justify-center text-m3-onSurfaceVariant">
+                <span class="material-symbols-outlined text-[22px]">work</span>
+            </span>
+            <span class="nav-label text-[11px] font-medium text-m3-onSurfaceVariant">Experiencia</span>
+        </a>
+        <a href="#proyectos" class="nav-item flex flex-col items-center gap-1 flex-1">
+            <span class="nav-pill w-14 h-8 rounded-full flex items-center justify-center text-m3-onSurfaceVariant">
+                <span class="material-symbols-outlined text-[22px]">folder_special</span>
+            </span>
+            <span class="nav-label text-[11px] font-medium text-m3-onSurfaceVariant">Proyectos</span>
+        </a>
+        <a href="#skills" class="nav-item flex flex-col items-center gap-1 flex-1">
+            <span class="nav-pill w-14 h-8 rounded-full flex items-center justify-center text-m3-onSurfaceVariant">
+                <span class="material-symbols-outlined text-[22px]">terminal</span>
+            </span>
+            <span class="nav-label text-[11px] font-medium text-m3-onSurfaceVariant">Skills</span>
+        </a>
+        <a href="#educacion" class="nav-item flex flex-col items-center gap-1 flex-1">
+            <span class="nav-pill w-14 h-8 rounded-full flex items-center justify-center text-m3-onSurfaceVariant">
+                <span class="material-symbols-outlined text-[22px]">school</span>
+            </span>
+            <span class="nav-label text-[11px] font-medium text-m3-onSurfaceVariant">Educación</span>
+        </a>
+    </nav>
+
+    <!-- Contenedor Principal -->
+    <main class="md:pl-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-8 py-6 md:py-10 space-y-10">
+
+            <!-- HERO & ACERCA DE (M3 Elevated / Filled Cards) -->
+            <section id="inicio" class="scroll-mt-20 space-y-4">
+                <div
+                    class="bg-m3-surfaceContainer rounded-m3-xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <img src="archivos/imagenes/foto_perfil.jpeg" alt="Jesús Escudero Gabarre"
+                        class="w-24 h-24 sm:w-28 sm:h-28 rounded-m3-xl object-cover shrink-0">
+
+                    <div class="space-y-3 flex-1">
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-m3-tertiaryContainer text-m3-onTertiaryContainer text-xs font-medium">
+                            <span class="material-symbols-outlined text-[16px]">directions_car</span>
+                            <span>Full Stack Developer · Automoción &amp; Web</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-m3-onSurface">
+                            Jesús Escudero Gabarre
+                        </h1>
+
+                        <p class="text-sm sm:text-base text-m3-onSurfaceVariant">
+                            Programador Full Stack en <strong
+                                class="text-m3-onSurface font-medium">eserpubli.net</strong> (Madrid · Híbrido).
+                            Desarrollos con PHP, mantenimiento de datos y experiencia previa en soluciones web, Cloud y
+                            automatización para automoción (Horse / Renault).
+                        </p>
+
+                        <!-- M3 Filled & Tonal Buttons -->
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <a href="https://github.com/xonlysee" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 h-10 px-6 rounded-full bg-m3-primary text-m3-onPrimary text-sm font-medium hover:opacity-90 transition-opacity">
+                                <span class="material-symbols-outlined text-[18px]">code</span>
+                                <span>GitHub</span>
+                            </a>
+
+                            <a href="archivos/documentos/CV_Jesus Escudero Gabarre.pdf" target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 h-10 px-6 rounded-full bg-m3-secondaryContainer text-m3-onSecondaryContainer text-sm font-medium hover:opacity-90 transition-opacity">
+                                <span class="material-symbols-outlined text-[18px]">description</span>
+                                <span>Currículum (PDF)</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Sobre mí -->
+                <div class="bg-m3-surfaceContainerLow rounded-m3-xl p-6 sm:p-8 space-y-4">
+                    <div class="flex items-center gap-2 text-m3-primary">
+                        <span class="material-symbols-outlined">badge</span>
+                        <h2 class="text-xl font-medium text-m3-onSurface">Sobre mí</h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-m3-onSurfaceVariant leading-relaxed">
+                        Empecé en el mundo de la informática desde abajo y hoy trabajo como programador Full Stack en
+                        <strong class="text-m3-onSurface font-medium">eserpubli.net</strong>, realizando desarrollos en
+                        PHP y mantenimiento de datos.
+                    </p>
+                    <p class="text-sm sm:text-base text-m3-onSurfaceVariant leading-relaxed">
+                        A lo largo de mi carrera he desarrollado aplicaciones web, automatizaciones e infraestructura
+                        Cloud en entornos de automoción (dando servicio a Horse / Renault). Me gusta crear soluciones
+                        que simplifiquen procesos y resuelvan problemas reales.
+                    </p>
+                    <p class="text-sm sm:text-base text-m3-onSurfaceVariant leading-relaxed">
+                        Apasionado de los coches y del motor en general. Cuando no estoy frente a la pantalla, disfruto
+                        de mi familia, los amigos, cuidar de mis 4 agapornis y cacharrear con proyectos propios de
+                        programación.
+                    </p>
+                    <div
+                        class="p-4 rounded-m3-lg bg-m3-primaryContainer/40 text-m3-onSurface text-sm flex items-start gap-3">
+                        <span class="material-symbols-outlined text-m3-primary shrink-0 mt-0.5">handshake</span>
+                        <span>Abierto a conectar y a valorar oportunidades en desarrollo de software para automoción y
+                            movilidad, en modalidad remota o híbrida.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXPERIENCIA -->
+            <section id="experiencia" class="scroll-mt-20 space-y-4">
+                <div class="flex items-center gap-3 px-1">
+                    <span class="material-symbols-outlined text-m3-primary">work_history</span>
+                    <h2 class="text-2xl font-medium">Experiencia</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- eserpubli.net -->
+                    <article class="bg-m3-surfaceContainer rounded-m3-xl p-6 space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-medium text-m3-onSurface">Programador full stack</h3>
+                                <p class="text-sm text-m3-primary font-medium">eserpubli.net · Jornada completa</p>
+                            </div>
+                            <span
+                                class="px-3 py-1 rounded-full bg-m3-primaryContainer text-m3-onPrimaryContainer text-xs font-medium">
+                                dic. de 2026 - actualidad
+                            </span>
+                        </div>
+                        <p class="text-xs text-m3-onSurfaceVariant flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px]">location_on</span>
+                            Madrid, Comunidad de Madrid, España · Híbrido
+                        </p>
+                        <p class="text-sm text-m3-onSurfaceVariant">
+                            Desarrollos de PHP, mantenimiento de datos y proyectos en curso.
+                        </p>
+                    </article>
+
+                    <!-- Bertrandt Group -->
+                    <article class="bg-m3-surfaceContainer rounded-m3-xl p-6 space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-medium text-m3-onSurface">Programador full stack</h3>
+                                <p class="text-sm text-m3-primary font-medium">Bertrandt Group · Jornada completa</p>
+                            </div>
+                            <span
+                                class="px-3 py-1 rounded-full bg-m3-surfaceContainerHigh text-m3-onSurfaceVariant text-xs font-medium">
+                                feb. de 2024 - nov. de 2026 · 2 años 10 meses
+                            </span>
+                        </div>
+                        <p class="text-xs text-m3-onSurfaceVariant flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px]">location_on</span>
+                            Valladolid, Castilla y León, España · Presencial
+                        </p>
+                        <p class="text-sm text-m3-onSurfaceVariant">
+                            Desarrollo end-to-end de aplicaciones web, soluciones de automatización e infraestructura
+                            Cloud para proyectos de la industria automotriz (cliente Horse Powertrain).
+                        </p>
+                        <ul class="space-y-2 text-sm text-m3-onSurfaceVariant list-disc pl-5">
+                            <li><strong class="text-m3-onSurface font-medium">Desarrollo Full Stack &amp;
+                                    Aplicaciones:</strong> Creación, evolución y mantenimiento de aplicaciones web con
+                                Node.js, Express.js, JavaScript (Vanilla) y EJS. Mantenimiento, soporte técnico
+                                continuado a desarrollos existentes y resolución de incidencias.</li>
+                            <li><strong class="text-m3-onSurface font-medium">Cloud, DevOps &amp;
+                                    Infraestructura:</strong> Despliegue y soporte de servicios en Google Cloud Platform
+                                (GCP) utilizando BigQuery, Google Kubernetes Engine (GKE), Jenkins y ArgoCD (CI/CD).
+                                Soporte e integración con entorno Microsoft Azure, SharePoint, PowerApps y Power
+                                Automate.</li>
+                            <li><strong class="text-m3-onSurface font-medium">Datos &amp; Automatización:</strong>
+                                Diseño e implementación de ETLs para el procesamiento e integración de datos. Desarrollo
+                                de scripts de automatización y análisis de datos utilizando Python y RStudio. Soporte
+                                técnico a usuarios finales y resolución de necesidades de negocio.</li>
+                        </ul>
+                    </article>
+
+                    <!-- hiberus -->
+                    <article class="bg-m3-surfaceContainer rounded-m3-xl p-6 space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-medium text-m3-onSurface">Prácticas Desarrollador de
+                                    Aplicaciones Multiplataforma</h3>
+                                <p class="text-sm text-m3-primary font-medium">Hiberus · Contrato de prácticas</p>
+                            </div>
+                            <span
+                                class="px-3 py-1 rounded-full bg-m3-surfaceContainerHigh text-m3-onSurfaceVariant text-xs font-medium">
+                                mar. de 2023 - sept. de 2023 · 7 meses
+                            </span>
+                        </div>
+                        <p class="text-xs text-m3-onSurfaceVariant flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px]">location_on</span>
+                            Valladolid, Castilla y León, España · Híbrido
+                        </p>
+                        <p class="text-sm text-m3-onSurfaceVariant">
+                            Desarrollo de soluciones de automatización de procesos (RPA) y formación especializada en
+                            tecnologías de desarrollo colaborativo sobre el entorno Microsoft.
+                        </p>
+                        <ul class="space-y-2 text-sm text-m3-onSurfaceVariant list-disc pl-5">
+                            <li><strong class="text-m3-onSurface font-medium">Automatización &amp; RPA
+                                    (UiPath):</strong> Formación oficial y capacitación técnica en UiPath.
+                                Mantenimiento, desarrollo de bots y soporte técnico a procesos automatizados de negocio.
+                            </li>
+                            <li><strong class="text-m3-onSurface font-medium">Desarrollo Web &amp; SharePoint
+                                    (SPFx):</strong> Formación especializada y desarrollo de componentes web
+                                personalizados con SharePoint Framework (SPFx) usando JavaScript/TypeScript.
+                                Configuración y administración de entornos colaborativos en SharePoint.</li>
+                        </ul>
+                    </article>
+
+                    <!-- D-repente -->
+                    <article class="bg-m3-surfaceContainer rounded-m3-xl p-6 space-y-2">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-medium text-m3-onSurface">Prácticas técnico en Sistemas
+                                    Microinformáticos y Redes</h3>
+                                <p class="text-sm text-m3-primary font-medium">D-repente Soluciones Informáticas ·
+                                    Contrato de prácticas</p>
+                            </div>
+                            <span
+                                class="px-3 py-1 rounded-full bg-m3-surfaceContainerHigh text-m3-onSurfaceVariant text-xs font-medium">
+                                mar. de 2021 - jun. de 2021 · 4 meses
+                            </span>
+                        </div>
+                        <p class="text-xs text-m3-onSurfaceVariant">Valladolid, Castilla y León, España · Presencial ·
+                            Hardware y Sistemas operativos.</p>
+                    </article>
+
+                    <!-- Cervecera Casasola -->
+                    <article class="bg-m3-surfaceContainer rounded-m3-xl p-6 space-y-2">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-medium text-m3-onSurface">Ayudante de cocina / Ayudante en
+                                    fábrica</h3>
+                                <p class="text-sm text-m3-primary font-medium">CERVECERA CASASOLA SL · Contrato temporal
+                                </p>
+                            </div>
+                            <span
+                                class="px-3 py-1 rounded-full bg-m3-surfaceContainerHigh text-m3-onSurfaceVariant text-xs font-medium">
+                                sept. de 2016 - feb. de 2020 · 3 años 6 meses
+                            </span>
+                        </div>
+                        <p class="text-xs text-m3-onSurfaceVariant">Valladolid, Castilla y León, España · Presencial</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- PROYECTOS (M3 Cards con imágenes del repo) -->
+            <section id="proyectos" class="scroll-mt-20 space-y-4">
+                <div class="flex items-center gap-3 px-1">
+                    <span class="material-symbols-outlined text-m3-primary">apps</span>
+                    <h2 class="text-2xl font-medium">Proyectos</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <a href="https://github.com/xonlysee" target="_blank" rel="noopener noreferrer"
+                        class="group bg-m3-surfaceContainer hover:bg-m3-surfaceContainerHigh rounded-m3-xl overflow-hidden flex flex-col transition-colors">
+                        <img src="archivos/imagenes/BlackBox.png" alt="BlackBox"
+                            class="w-full h-44 object-cover bg-m3-surfaceContainerHigh">
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                            <div>
+                                <h3
+                                    class="text-base font-medium text-m3-onSurface group-hover:text-m3-primary transition-colors">
+                                    BlackBox</h3>
+                                <p class="text-sm text-m3-onSurfaceVariant mt-1">Proyecto incluido en la carpeta de
+                                    proyectos del repositorio.</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-medium text-m3-primary">
+                                <span>Ver repositorio</span>
+                                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="https://github.com/xOnlySee/CRM/tree/main" target="_blank" rel="noopener noreferrer"
+                        class="group bg-m3-surfaceContainer hover:bg-m3-surfaceContainerHigh rounded-m3-xl overflow-hidden flex flex-col transition-colors">
+                        <img src="archivos/imagenes/Practica_CRM.png" alt="Practica CRM"
+                            class="w-full h-44 object-cover bg-m3-surfaceContainerHigh">
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                            <div>
+                                <h3
+                                    class="text-base font-medium text-m3-onSurface group-hover:text-m3-primary transition-colors">
+                                    Practica CRM</h3>
+                                <p class="text-sm text-m3-onSurfaceVariant mt-1">Práctica de aplicación CRM documentada
+                                    en el portfolio.</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-medium text-m3-primary">
+                                <span>Ver repositorio</span>
+                                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="https://github.com/xOnlySee/Only-Music" target="_blank" rel="noopener noreferrer"
+                        class="group bg-m3-surfaceContainer hover:bg-m3-surfaceContainerHigh rounded-m3-xl overflow-hidden flex flex-col transition-colors">
+                        <img src="archivos/imagenes/Practica_TFG.jpg" alt="Practica TFG"
+                            class="w-full h-44 object-cover bg-m3-surfaceContainerHigh">
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                            <div>
+                                <h3
+                                    class="text-base font-medium text-m3-onSurface group-hover:text-m3-primary transition-colors">
+                                    Practica TFG</h3>
+                                <p class="text-sm text-m3-onSurfaceVariant mt-1">Proyecto de fin de ciclo formativo.</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-medium text-m3-primary">
+                                <span>Ver repositorio</span>
+                                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="https://github.com/xOnlySee/Hiberus/tree/main" target="_blank" rel="noopener noreferrer"
+                        class="group bg-m3-surfaceContainer hover:bg-m3-surfaceContainerHigh rounded-m3-xl overflow-hidden flex flex-col transition-colors">
+                        <img src="archivos/imagenes/Taller4.png" alt="Taller4"
+                            class="w-full h-44 object-cover bg-m3-surfaceContainerHigh">
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                            <div>
+                                <h3
+                                    class="text-base font-medium text-m3-onSurface group-hover:text-m3-primary transition-colors">
+                                    Taller4</h3>
+                                <p class="text-sm text-m3-onSurfaceVariant mt-1">Proyecto / práctica Taller4.</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-medium text-m3-primary">
+                                <span>Ver repositorio</span>
+                                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="https://github.com/xOnlySee/RPA-Practica-REFramework/tree/main" target="_blank" rel="noopener noreferrer"
+                        class="group bg-m3-surfaceContainer hover:bg-m3-surfaceContainerHigh rounded-m3-xl overflow-hidden flex flex-col transition-colors">
+                        <img src="archivos/imagenes/REFramework.png" alt="REFramework"
+                            class="w-full h-44 object-cover bg-m3-surfaceContainerHigh">
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                            <div>
+                                <h3
+                                    class="text-base font-medium text-m3-onSurface group-hover:text-m3-primary transition-colors">
+                                    REFramework</h3>
+                                <p class="text-sm text-m3-onSurfaceVariant mt-1">Automatización basada en Robotic
+                                    Enterprise Framework (UiPath).</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-medium text-m3-primary">
+                                <span>Ver repositorio</span>
+                                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="https://github.com/xOnlySee/RedesLocales/tree/main" target="_blank" rel="noopener noreferrer"
+                        class="group bg-m3-surfaceContainer hover:bg-m3-surfaceContainerHigh rounded-m3-xl overflow-hidden flex flex-col transition-colors">
+                        <img src="archivos/imagenes/Practica_SMR.png" alt="Practica SMR"
+                            class="w-full h-44 object-cover bg-m3-surfaceContainerHigh">
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                            <div>
+                                <h3
+                                    class="text-base font-medium text-m3-onSurface group-hover:text-m3-primary transition-colors">
+                                    Practica SMR</h3>
+                                <p class="text-sm text-m3-onSurfaceVariant mt-1">Práctica de Sistemas Microinformáticos
+                                    y Redes.</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-medium text-m3-primary">
+                                <span>Ver repositorio</span>
+                                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- SKILLS CON M3 FILTER CHIPS INTERACTIVOS -->
+            <section id="skills" class="scroll-mt-20 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-m3-primary">deployed_code</span>
+                        <h2 class="text-2xl font-medium">Skills</h2>
+                    </div>
+
+                    <!-- M3 Filter Chips -->
+                    <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar habilidades">
+                        <button type="button" data-filter="all"
+                            class="skill-chip active h-8 px-4 rounded-m3-sm text-xs font-medium bg-m3-secondaryContainer text-m3-onSecondaryContainer inline-flex items-center gap-1.5 transition-colors">
+                            <span class="material-symbols-outlined text-[16px]">check</span>
+                            <span>Todas</span>
+                        </button>
+                        <button type="button" data-filter="web"
+                            class="skill-chip h-8 px-4 rounded-m3-sm text-xs font-medium border border-m3-outlineVariant text-m3-onSurfaceVariant hover:bg-m3-surfaceContainerHigh inline-flex items-center gap-1.5 transition-colors">
+                            <span>Web &amp; Full Stack</span>
+                        </button>
+                        <button type="button" data-filter="cloud"
+                            class="skill-chip h-8 px-4 rounded-m3-sm text-xs font-medium border border-m3-outlineVariant text-m3-onSurfaceVariant hover:bg-m3-surfaceContainerHigh inline-flex items-center gap-1.5 transition-colors">
+                            <span>Cloud &amp; DevOps</span>
+                        </button>
+                        <button type="button" data-filter="data"
+                            class="skill-chip h-8 px-4 rounded-m3-sm text-xs font-medium border border-m3-outlineVariant text-m3-onSurfaceVariant hover:bg-m3-surfaceContainerHigh inline-flex items-center gap-1.5 transition-colors">
+                            <span>Datos, RPA &amp; Sistemas</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="skills-grid">
+                    <article data-category="web" class="skill-card bg-m3-surfaceContainer rounded-m3-xl p-6 space-y-3">
+                        <div
+                            class="w-10 h-10 rounded-m3-md bg-m3-primaryContainer text-m3-onPrimaryContainer flex items-center justify-center">
+                            <span class="material-symbols-outlined">language</span>
+                        </div>
+                        <h3 class="text-base font-medium">Web &amp; Full Stack</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">PHP</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">Node.js</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">Express.js</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">TypeScript</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">JavaScript</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">EJS</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">React.js</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">SPFx</span>
+                        </div>
+                    </article>
+
+                    <article data-category="cloud"
+                        class="skill-card bg-m3-surfaceContainer rounded-m3-xl p-6 space-y-3">
+                        <div
+                            class="w-10 h-10 rounded-m3-md bg-m3-primaryContainer text-m3-onPrimaryContainer flex items-center justify-center">
+                            <span class="material-symbols-outlined">cloud</span>
+                        </div>
+                        <h3 class="text-base font-medium">Cloud, CI/CD &amp; Microsoft</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">GCP (BigQuery,
+                                GKE)</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">Microsoft
+                                Azure</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">Jenkins</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">ArgoCD</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">SharePoint</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">PowerApps</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">Power
+                                Automate</span>
+                        </div>
+                    </article>
+
+                    <article data-category="data" class="skill-card bg-m3-surfaceContainer rounded-m3-xl p-6 space-y-3">
+                        <div
+                            class="w-10 h-10 rounded-m3-md bg-m3-primaryContainer text-m3-onPrimaryContainer flex items-center justify-center">
+                            <span class="material-symbols-outlined">database</span>
+                        </div>
+                        <h3 class="text-base font-medium">Datos, RPA &amp; Sistemas</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">Mantenimiento de
+                                datos</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">ETLs</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">Python</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">RStudio</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">UiPath (RPA)</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">GNU/Linux</span>
+                            <span class="px-3 py-1 rounded-m3-sm bg-m3-surfaceContainerHigh text-xs">Android</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- EDUCACIÓN -->
+            <section id="educacion" class="scroll-mt-20 space-y-4">
+                <div class="flex items-center gap-3 px-1">
+                    <span class="material-symbols-outlined text-m3-primary">school</span>
+                    <h2 class="text-2xl font-medium">Educación</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <article class="bg-m3-surfaceContainer rounded-m3-xl p-6 space-y-2">
+                        <span
+                            class="inline-block px-3 py-1 rounded-full bg-m3-secondaryContainer text-m3-onSecondaryContainer text-xs font-medium">
+                            sept. de 2021 – jul. de 2023
+                        </span>
+                        <h3 class="text-base font-medium">Ciclo Formativo de Grado Superior, Desarrollo de Aplicaciones
+                            Multiplataforma</h3>
+                        <p class="text-sm text-m3-primary font-medium">San Viator</p>
+                        <p class="text-xs text-m3-onSurfaceVariant">Python, Desarrollo de Android.</p>
+                    </article>
+
+                    <article class="bg-m3-surfaceContainer rounded-m3-xl p-6 space-y-2">
+                        <span
+                            class="inline-block px-3 py-1 rounded-full bg-m3-secondaryContainer text-m3-onSecondaryContainer text-xs font-medium">
+                            2019 – 2021
+                        </span>
+                        <h3 class="text-base font-medium">Grado en Sistemas Microinformáticos y Redes, Informatics</h3>
+                        <p class="text-sm text-m3-primary font-medium">Centro Didáctico María Inmaculada</p>
+                        <p class="text-xs text-m3-onSurfaceVariant">Software, GNU/Linux.</p>
+                    </article>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
 </body>
 
 </html>
